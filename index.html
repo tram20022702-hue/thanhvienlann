@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhóm 7</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url('background.jpg'); /* Thay đổi thành đường dẫn đến hình nền của bạn */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .team-container {
+            width: 80%;
+            margin: 50px auto;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.8); /* Màu nền trắng mờ */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .team-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .member-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .member-card {
+            width: 250px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+
+        .member-card:hover {
+            transform: scale(1.05);
+        }
+
+        .member-photo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            opacity: 0.8; /* Mờ viền hình ảnh */
+            transition: opacity 0.3s ease;
+        }
+
+        .member-card:hover .member-photo {
+            opacity: 1; /* Hình ảnh rõ nét khi hover */
+        }
+
+        .member-info {
+            background-color: rgba(255, 255, 255, 0.8); /* Màu nền trắng mờ */
+            padding: 10px;
+            border-radius: 5px;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0; /* Ẩn thông tin ban đầu */
+            transition: opacity 0.3s ease;
+            width: 80%;
+            z-index: 2;
+        }
+
+        .member-card:hover .member-info {
+            opacity: 1; /* Hiển thị thông tin khi hover */
+        }
+
+        .member-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .member-position {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .member-slogan {
+            font-size: 12px;
+            font-style: italic;
+            color: #999;
+        }
+
+        /* Hiệu ứng chuyển động bán vòng tròn mờ dần */
+        .circle-animation {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .circle-part {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: rgba(255, 255, 255, 0.5); /* Màu trắng mờ */
+            border-radius: 50%;
+            opacity: 0;
+            animation: moveCircle 5s infinite;
+        }
+
+        @keyframes moveCircle {
+            0% {
+                transform: translate(0, 0);
+                opacity: 0;
+            }
+            25% {
+                transform: translate(100px, -100px);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(0, -200px);
+                opacity: 1;
+            }
+            75% {
+                transform: translate(-100px, -100px);
+                opacity: 0.5;
+            }
+            100% {
+                transform: translate(0, 0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="team-container">
+        <h1 class="team-title">Nhóm 7</h1>
+        <div class="member-container">
+            <div class="member-card">
+                <img src="tien.jpg" alt="Nguyễn Lê Cẩm Tiên" class="member-photo">
+                <div class="member-info">
+                    <p class="member-name">Nguyễn Lê Cẩm Tiên</p>
+                    <p class="member-position">Trưởng nhóm</p>
+                    <p class="member-slogan">"Unlock Your English Potential"</p>
+                </div>
+            </div>
+            <div class="member-card">
+                <img src="tram.jpg" alt="Lê Quỳnh Trâm" class="member-photo">
+                <div class="member-info">
+                    <p class="member-name">Lê Quỳnh Trâm</p>
+                    <p class="member-position">Thành viên</p>
+                    <p class="member-slogan">"Don't just learn English. Live it."</p>
+                </div>
+            </div>
+            <div class="member-card">
+                <img src="phuong.jpg" alt="Nguyễn Thị Kim Phương" class="member-photo">
+                <div class="member-info">
+                    <p class="member-name">Nguyễn Thị Kim Phương</p>
+                    <p class="member-position">Thành viên</p>
+                    <p class="member-slogan">"Learning a language is opening a new window to the world"</p>
+                </div>
+            </div>
+            <div class="member-card">
+                <img src="yen.jpg" alt="Bùi Thị Mỹ Yến" class="member-photo">
+                <div class="member-info">
+                    <p class="member-name">Bùi Thị Mỹ Yến</p>
+                    <p class="member-position">Thành viên</p>
+                    <p class="member-slogan">"Think outside the box, speak inside the grammar"</p>
+                </div>
+            </div>
+            <div class="member-card">
+                <img src="han.jpg" alt="Nguyễn Minh Hân" class="member-photo">
+                <div class="member-info">
+                    <p class="member-name">Nguyễn Minh Hân</p>
+                    <p class="member-position">Thành viên</p>
+                    <p class="member-slogan">"English opens doors to a brighter future"</p>
+                </div>
+            </div>
+            <div class="member-card">
+                <img src="duyen.jpg" alt="Trần An Thị Ái Duyên" class="member-photo">
+                <div class="member-info">
+                    <p class="member-name">Trần An Thị Ái Duyên</p>
+                    <p class="member-position">Thành viên</p>
+                    <p class="member-slogan">"Learning is a journey, not a test."</p>
+                </div>
+            </div>
+        </div>
+        <div class="circle-animation">
+            <div class="circle-part" style="animation-delay: 0s;"></div>
+            <div class="circle-part" style="animation-delay: 1s;"></div>
+            <div class="circle-part" style="animation-delay: 2s;"></div>
+            <div class="circle-part" style="animation-delay: 3s;"></div>
+            <div class="circle-part" style="animation-delay: 4s;"></div>
+        </div>
+    </div>
+</body>
+</html>
